@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario Arisse Manualidades</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #FBF8FF; padding: 20px; }
+  .form-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+  input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #ccc; }
+  button { padding: 10px 16px; border-radius: 8px; border: none; background-color: #CDB4DB; color: white; cursor: pointer; font-weight: bold; }
+  .message { display: none; padding: 10px; margin-top: 12px; border-radius: 8px; text-align: center; }
+  .success { background-color: #D4EDDA; color: #155724; }
+  .error { background-color: #F8D7DA; color: #721C24; }
+</style>
+</head>
+<body>
+  <div class="form-card">
+    <h2>Solicitar un Pedido</h2>
+    <form id="pedidoForm">
+      <label>Tipo de evento</label>
+      <input type="text" name="tipo_evento" required>
+
+      <label>Nombre completo</label>
+      <input type="text" name="nombre" required>
+
+      <label>No. Celular</label>
+      <input type="text" name="celular" required>
+
+      <label>Correo electrónico</label>
+      <input type="email" name="email" required>
+
+      <label>Catálogo</label>
+      <select name="catalogo" required>
+        <option value="">Seleccione una opción</option>
+        <option>Sahumerios</option>
+        <option>Kits para regalos</option>
+        <option>Centros de mesa</option>
+        <option>Arreglos florales</option>
+        <option>Jabones naturales</option>
+        <option>Champú sólido</option>
+        <option>Cremas sólidas</option>
+        <option>Velas de Coco</option>
+      </select>
+
+      <label>Fecha del evento</label>
+      <input type="date" name="fecha_evento" required>
+
+      <label>Necesidades de Personalización</label>
+      <textarea name="personalizacion"></textarea>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+    <div id="message" class="message"></div>
+  </div>
+
+<script>
+const FORM_URL = 'https://script.google.com/macros/s/AKfycbyySLkbmfGzOoVJ1B3LIG4Wa2HrPnl4dCMozDN1Pnkib2yB3nbQC8jwMCta9Rrn8hM1/exec';
+const form = document.getElementById('pedidoForm');
+const messageDiv = document.getElementById('message');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(form);
+  formData.append('timestamp', new Date().toISOString());
+
+  try {
+    const response = await fetch(FORM_URL, { method: 'POST', body: formData });
+    if (response.ok) {
+      messageDiv.textContent = '👍 Gracias, tu pedido ha sido generado. 🎉';
+      messageDiv.className = 'message success';
+      messageDiv.style.display = 'block';
+      form.reset();
+      setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+    } else {
+      throw new Error('Error al enviar');
+    }
+  } catch (err) {
+    messageDiv.textContent = '❌ Error al enviar. Intenta nuevamente.';
+    messageDiv.className = 'message error';
+    messageDiv.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
